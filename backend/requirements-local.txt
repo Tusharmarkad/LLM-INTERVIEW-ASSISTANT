@@ -1,0 +1,4 @@
+# Only for local sentence-transformers embeddings
+-r requirements.txt
+langchain-huggingface>=1.0
+sentence-transformers>=3.0

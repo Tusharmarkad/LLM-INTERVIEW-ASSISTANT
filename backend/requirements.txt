@@ -1,0 +1,15 @@
+flask>=3.0
+flask-cors>=5.0
+python-dotenv>=1.0
+requests>=2.31
+assemblyai>=0.40
+langchain>=1.0
+langchain-google-genai>=3.0
+pydantic>=2.5
+gunicorn>=23.0; sys_platform != "win32"
+# --- RAG (document upload, personalised questions, Q&A generator) ---
+# Optional: without these the interview still works and document features switch off.
+langchain-chroma>=1.0
+chromadb>=1.0
+langchain-text-splitters>=1.0
+pypdf>=5.0

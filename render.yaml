@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: natalie-interview
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend -w 1 --threads 8 --timeout 120 "app:create_app()"
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: MURF_API_KEY
+        sync: false
+      - key: ASSEMBLYAI_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
